@@ -181,6 +181,22 @@ the header).
 A document in a request may have at most 65536 characters
 ([`YAC_MAX_YAML_SIZE`](../../env.md)).
 
+### Layout of the stored YAML
+
+YAC writes YAML in one layout (`---` start, 2-space indentation, `{a: 1}`
+flow style, no trailing blanks, `null` for empty values); comments, key
+order and quoting are kept. Files written by other means may differ:
+
+  - Reads (`GET /entity/{type}/{name}`) return the YAML in YAC's layout
+    (same data and comments). Both it and the stored text are accepted as
+    `yaml_old`; `GET /entity/{type}/{name}/yaml` returns the stored text.
+  - An edit of such a file is committed in two commits, pushed together:
+    `[YAC] Normalized formatting of <path>` (layout only, no data change)
+    and then the user's change, so its diff holds the actual change only.
+
+A file whose data or comments would not survive the reformatting is left
+as it is.
+
 ## Example
 
 {% raw %}

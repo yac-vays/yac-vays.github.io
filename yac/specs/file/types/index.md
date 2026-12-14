@@ -15,7 +15,8 @@ A *type* bundles everything YAC needs to manage that kind of file:
 
 - how entities are **named** (`name_pattern`, `name_generated`,
   `name_generator`, ...),
-- which **operations** are available (`create`, `edit`, `delete`),
+- for whom the type **exists** (`enabled`) and which **operations** are
+  available (`create`, `edit`, `delete`),
 - what is shown in the **UI** (`title`, `description`, `options`,
   `links`, `favorites`),
 - optional **limits**, **logs** and **actions**.
@@ -50,6 +51,7 @@ available in which field is listed in the
 | [`name_example`](#entity-names) | string | `''` | Example name shown as a placeholder in the UI. |
 | [`name_generated`](#generated-names) | enum | `never` | Whether the server generates the name (`never` / `optional` / `enforced`). |
 | [`name_generator`](#generated-names) | j2 expression | `uuid()` | Expression that produces the name when generated. |
+| [`enabled`](#hiding-a-type) | bool | `true` | Whether the type exists for the caller. |
 | [`create`](#enabling-operations) | bool | `true` | Allow creating entities of this type. |
 | [`edit`](#enabling-operations) | bool | `true` | Allow editing entities of this type. |
 | [`delete`](#enabling-operations) | bool | `true` | Allow deleting entities of this type. |
@@ -148,6 +150,26 @@ For a *maximum number of entities* that also works with client-supplied names
 and data-based quotas, prefer the dedicated [`limits`](limits.md) field over
 the `limit` argument of `re_next_int` (which only applies while generating a
 name).
+
+## Hiding a type
+
+`enabled` is rendered per request like the rest of the type, so it can
+depend on the caller (see the [variable matrix](../../j2.md#variables); there
+is no entity yet). For a caller for whom it is `false`, the type does not
+exist: it is left out of `GET /entity` (so VAYS and the MCP gateway don't
+show it) and every request on it is answered with `404`, exactly like for an
+undefined type — regardless of the [`roles`](../roles.md).
+
+{% raw %}
+```yaml
+types:
+  - name: internal-host
+    title: Internal Hosts
+    # Only for the admins (roles alone would still show the type to
+    # everyone, with an empty list).
+    enabled: "{{ 'Admins' in user.token.groups|default([]) }}"
+```
+{% endraw %}
 
 ## Enabling operations
 

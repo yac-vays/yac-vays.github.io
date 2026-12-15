@@ -64,18 +64,16 @@ at runtime, which does not work in Safari.
 
 ### Theming (`color`)
 
-All colours are optional `#hex` values; omitting one keeps its default. A lot is
-derived from `color.primary` automatically, so setting just that already gives a
-coherent theme:
+All colours are optional `#hex` values; omitting one keeps its default. The
+primary **opacities** (used for subtle backgrounds and hovers) and the light
+**page tint** are derived from `color.primary`, so setting just that already
+gives a coherent theme. Dark mode uses neutral grey surfaces that fit any brand
+colour; the sidebar keeps the brand colour in both modes.
 
-  - the primary **opacities** (used for subtle backgrounds and hovers) and the
-    light **page tint**; and
-  - the **dark-mode surfaces** (`box`, `boxAlt`, `boxInput`, `boxStroke`) and
-    the dark page background/stroke — dark mode is rendered as a *dark version
-    of your colour scheme* (a dark brown for the default brownish primary, a
-    dark blue for an ETH-blue primary, …), not a fixed blue-grey.
+Without an explicit choice in the UI, VAYS follows the light/dark preference of
+the OS or browser.
 
-Override any of the derived values explicitly when you need finer control:
+Override any of the defaults explicitly when you need finer control:
 
 | Key                        | Description |
 |:---------------------------|:------------|

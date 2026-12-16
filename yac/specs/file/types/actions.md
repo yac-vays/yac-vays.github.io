@@ -23,8 +23,12 @@ It is a **list**; each action can be triggered explicitly by the user or
 | `details` | `{}` | Plugin-specific config; all string values are [j2-strings](../../j2.md). |
 
 The `details` are rendered with the templating variables listed for
-`types[].actions[].details` in the [variable matrix](../../j2.md#variables).
-For a copy or link, `old.name` is the source entity. While the name of a new
+`types[].actions[].details` in the [variable matrix](../../j2.md#variables),
+including the entity's data before (`old.data`) and after the operation
+(`new.data`, see [Variable `new`](../../j2.md#variable-new)), the caller's
+`user.perms` on the entity and the `type` (so one action definition can be
+shared between types, e.g. with a YAML anchor).
+For a copy or link, `old.name` and `old.data` are the source entity. While the name of a new
 entity is still to be [generated](index.md#generated-names), `name` and
 `new.name` are unset: `create:before` hooks do not know it, `create:after`
 hooks do.
@@ -127,10 +131,10 @@ actions:
     hooks: [create:before]
     plugin: exec
     details:
-      command: ["/usr/bin/greet", "--entity", "{{ name }}"]
+      command: ["/usr/bin/greet", "--type", "{{ type }}", "--entity", "{{ name }}"]
       env:
         GREET_USER: "{{ user.full_name }}"
-      stdin: "{{ user.email }}"
+      stdin: "{{ new.data }}"
       success: [0]   # return codes considered successful
       error: []      # return codes whose stdout/stderr is shown to the user
       timeout: 30

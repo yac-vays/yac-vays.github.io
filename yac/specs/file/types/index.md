@@ -128,8 +128,9 @@ When a name is generated, it is produced by the `name_generator`
 (a bare [Jinja2](../../j2.md) expression, **without** {% raw %}`{{ }}`{% endraw %})
 and must still match `name_pattern` (and be unique).
 The default generator is `uuid()`. Inside the generator you additionally have
-access to `old.list` (the existing names of the type) and `new.data` (the data
-being created) — see the [variable matrix](../../j2.md#variables).
+access to `old.list` (the existing names of the type), `old.name` (the source
+of a copy or link, else unset), `new.data` (the data being created) and `type`
+— see the [variable matrix](../../j2.md#variables).
 
 {% raw %}
 ```yaml
@@ -292,7 +293,7 @@ a new tab. Each link:
 | `name` | *mandatory*; identifier of the link. |
 | `title` | *mandatory*; shown as tooltip of the button. |
 | `icon` | An SVG image used as button icon (like action icons, it is shown in grey). Defaults to an "open in new" symbol. |
-| `url` | *mandatory*; [j2-string](../../j2.md) rendered **per entity**, with access to `name`, `old.name` and `old.data` (see the [variable matrix](../../j2.md#variables)). |
+| `url` | *mandatory*; [j2-string](../../j2.md) rendered **per entity**, with access to `name`, `old.name`, `old.data` and the caller's `user.perms` on the entity (see the [variable matrix](../../j2.md#variables)). |
 
 Rendering `url` to an empty string or `omit` hides the link for that entity
 (VAYS then shows a faded placeholder, so the icons stay aligned). The same
@@ -314,6 +315,10 @@ links:
     title: Grafana Dashboard
     # only for entities with monitoring enabled
     url: "{{ ('https://grafana.example.com/d/ns?var-namespace=' ~ name) if old.data.spec.monitoring|default(false) else omit }}"
+  - name: argocd
+    title: ArgoCD
+    # only for admins of the entity
+    url: "{{ ('https://argocd.example.com/applications/' ~ name) if 'adm' in user.perms else omit }}"
 ```
 {% endraw %}
 

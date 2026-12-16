@@ -292,7 +292,7 @@ a new tab. Each link:
 |:------|:------------|
 | `name` | *mandatory*; identifier of the link. |
 | `title` | *mandatory*; shown as tooltip of the button. |
-| `icon` | An SVG image used as button icon (like action icons, it is shown in grey). Defaults to an "open in new" symbol. |
+| `icon` | An SVG image used as button icon (like action icons, VAYS draws only its shape, in the muted text colour of the current mode). Defaults to an "open in new" symbol. |
 | `url` | *mandatory*; [j2-string](../../j2.md) rendered **per entity**, with access to `name`, `old.name`, `old.data` and the caller's `user.perms` on the entity (see the [variable matrix](../../j2.md#variables)). |
 
 Rendering `url` to an empty string or `omit` hides the link for that entity

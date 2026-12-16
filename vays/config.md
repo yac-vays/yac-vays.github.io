@@ -68,7 +68,8 @@ All colours are optional `#hex` values; omitting one keeps its default. The
 primary **opacities** (used for subtle backgrounds and hovers) and the light
 **page tint** are derived from `color.primary`, so setting just that already
 gives a coherent theme. Dark mode uses neutral grey surfaces that fit any brand
-colour; the sidebar keeps the brand colour in both modes.
+colour; the sidebar keeps the brand colour in both modes, while links, focus
+borders and similar accents get a lighter variant of it on the dark surfaces.
 
 Without an explicit choice in the UI, VAYS follows the light/dark preference of
 the OS or browser.
@@ -80,6 +81,7 @@ Override any of the defaults explicitly when you need finer control:
 | `color.primary`            | Brand colour (sidebar, buttons, accents). |
 | `color.primaryHighlighted` | Hover/active variant of the primary colour. |
 | `color.primaryFont`        | Text and icons on primary-coloured surfaces (sidebar, buttons), in both modes. Default white. |
+| `color.primaryOnDark`      | Brand colour as text, icon or line (links, focus borders, tabs) in dark mode. Default: `primary` lifted to a readable lightness. |
 | `color.danger`             | Colour for destructive actions and errors. |
 | `color.box`                | Dark-mode component surface. |
 | `color.boxAlt`             | Dark-mode rear/background surface. |

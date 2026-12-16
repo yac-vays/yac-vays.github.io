@@ -79,17 +79,17 @@ Override any of the defaults explicitly when you need finer control:
 |:---------------------------|:------------|
 | `color.primary`            | Brand colour (sidebar, buttons, accents). |
 | `color.primaryHighlighted` | Hover/active variant of the primary colour. |
+| `color.primaryFont`        | Text and icons on primary-coloured surfaces (sidebar, buttons), in both modes. Default white. |
 | `color.danger`             | Colour for destructive actions and errors. |
 | `color.box`                | Dark-mode component surface. |
 | `color.boxAlt`             | Dark-mode rear/background surface. |
 | `color.boxInput`           | Dark-mode input / hover surface. |
 | `color.boxStroke`          | Dark-mode component border. |
 | `color.light.font`         | Light-mode main text colour. |
-| `color.light.fontInverted` | Light-mode text on a primary-coloured surface. |
 | `color.light.fontReduced`  | Light-mode muted / secondary text. |
 | `color.light.stroke`       | Light-mode border / divider colour. |
 | `color.light.background`   | Light-mode page background. |
-| `color.dark.*`             | The same five neutrals for dark mode. |
+| `color.dark.*`             | The same four neutrals for dark mode. |
 
 ### `backends[]`
 

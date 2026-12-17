@@ -198,6 +198,21 @@ edit: false
 delete: false
 ```
 
+Like `enabled`, the switches are rendered per caller. VAYS shows the *+*
+button (and copy / link) only where `create` is `true`, so a `create` that
+mirrors the `add` [`roles`](../roles.md) hides it from callers who can never
+create an entity. Keep it a superset of those roles: where it is `false`, the
+roles no longer matter.
+
+{% raw %}
+```yaml
+types:
+  - name: host
+    title: Hosts
+    create: "{{ 'Admins' in user.token.groups|default([]) }}"
+```
+{% endraw %}
+
 ## options
 
 `options` are extra values attached to every entity when **listing** them
